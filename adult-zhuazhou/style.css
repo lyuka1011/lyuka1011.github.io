@@ -192,3 +192,64 @@ html { scroll-padding-top: 12px; }
 .lettering-22{width:7.910em}
 .lettering-23{width:12.430em}
 .lettering-24{width:5.040em}
+
+/* A first-screen cue that scrolls away with the opening panel. */
+.prologue-scroll-guide {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: clamp(18px, 4vh, 40px);
+  inset-inline-end: clamp(18px, 5vw, 48px);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 8px 6px 10px;
+  color: #efd3a6;
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .15em;
+}
+.prologue-scroll-guide:focus-visible {
+  outline: 1px solid #f5cb8a;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.prologue-scroll-guide:hover { color: #fff0d2; }
+.prologue-scroll-track {
+  position: relative;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(180deg, #9e773b40, #d9af71);
+}
+.prologue-scroll-track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe1a8;
+  box-shadow: 0 0 8px #e9b767;
+  animation: prologue-scroll-light 2.15s ease-in-out 2;
+}
+.prologue-scroll-track::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+@keyframes prologue-scroll-light {
+  0%, 100% { transform: translateY(0); opacity: .65; }
+  68% { transform: translateY(25px); opacity: 1; }
+  88% { transform: translateY(28px); opacity: .3; }
+}
